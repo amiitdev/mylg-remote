@@ -1,0 +1,5 @@
+# Generated build intermediates (source + signed APK are committed)
+build/
+*.apk.idsig
+*.pyc
+__pycache__/
