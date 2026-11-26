@@ -21,7 +21,9 @@ DEVICE="${DEVICE:-LGTV}"
 TV_IP="${TV_IP:-192.168.29.114}"
 TV_PORT="${TV_PORT:-9922}"
 APP_ID="youtube.leanback.v4"
-IPK="${IPK:-/home/amit/Desktop/LGRemote/adfree-youtube/youtube.leanback.v4_0.5.3_all.ipk}"
+# webOS 22+ build for 2022 and newer TVs (webOS 22-25). For older sets use
+# youtube.leanback.v4_0.8.5_all.ipk instead:  IPK=/path/to/other.ipk $0
+IPK="${IPK:-/home/amit/Desktop/LGRemote/adfree-youtube/youtube.leanback.v4_0.8.5_all_webOS22+.ipk}"
 
 SSH_DIR="$HOME/.ssh"
 RAW_KEY="$SSH_DIR/${DEVICE}_webos"          # where ares-novacom --getkey writes

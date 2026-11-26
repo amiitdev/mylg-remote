@@ -182,11 +182,19 @@ ares-install -l -d LGTV -v     # connects; apps: [] is normal on this firmware
 
 ### 2.5 Install the ad‑free YouTube
 
-The IPK `adfree-youtube/youtube.leanback.v4_0.5.3_all.ipk` uses the **same app ID as the official YouTube** (`Package: youtube.leanback.v4`), so it *replaces* it — the two cannot coexist. The project's requirement is to uninstall the original first.
+The IPKs in `adfree-youtube/` use the **same app ID as the official YouTube** (`Package: youtube.leanback.v4`), so they *replace* it — the two cannot coexist. The project's requirement is to uninstall the original first.
+
+Current build: **0.8.5** from the [NicholasBly fork](https://github.com/NicholasBly/youtube-webos) — enhanced schema-based ad blocking, QR/shop overlay removal, SponsorBlock, DeArrow, Return YouTube Dislike, guest mode, playback speed (webOS 23+), and support for webOS 3–25.
+
+| File | For |
+|---|---|
+| `youtube.leanback.v4_0.8.5_all_webOS22+.ipk` | **2022+ TVs (webOS 22–25)** — default, lighter and optimized |
+| `youtube.leanback.v4_0.8.5_all.ipk` | older TVs (webOS 3–21) |
+| `youtube.leanback.v4_0.5.3_all.ipk` | archived previous build, kept for reference |
 
 ```bash
 ares-install -r youtube.leanback.v4 -d LGTV          # removes old / official app
-ares-install adfree-youtube/youtube.leanback.v4_0.5.3_all.ipk -d LGTV
+ares-install 'adfree-youtube/youtube.leanback.v4_0.8.5_all_webOS22+.ipk' -d LGTV
 # Success
 ares-launch -d LGTV youtube.leanback.v4
 # Launched application youtube.leanback.v4
@@ -209,7 +217,8 @@ ssh -i ~/.ssh/LGTV_webos_openssh -p 9922 \
 - The launcher calls it **YouTube AdFree**, not "YouTube".
 - Sideloading needs **one TV restart** before a tile appears: Settings → General → Restart, then Home → All Apps → add it to favorites (blue button or long‑press OK).
 - The LG Content Store page for "YouTube" is only a catalog listing — don't press Install there or it overwrites the mod.
-- To remove ads: open the app, press the **🟩 GREEN** button, and make sure **Ad blocking** is ON. If the green button shows nothing, restart the TV / reinstall the IPK and try again (a known upstream fix).
+- To configure: open the app, press the **🟩 GREEN** button for the settings screen (ad blocking, SponsorBlock, DeArrow, themes, shortcuts). **🟥 RED** toggles black-screen/OLED mode. If the green button shows nothing, restart the TV / reinstall the IPK.
+- Deleting "YouTube" from the TV menu also deletes the mod, because the app ID is identical. Just run the reinstall script afterwards.
 
 ### 2.7 Dev Mode expiry — and the one‑command recovery
 
@@ -278,7 +287,9 @@ ares-install -r youtube.leanback.v4 -d LGTV
 ├── build.sh                            # no-Gradle build pipeline
 ├── mylg-remote.apk                     # signed, ready to install
 ├── adfree-youtube/
-│   └── youtube.leanback.v4_0.5.3_all.ipk
+│   ├── youtube.leanback.v4_0.8.5_all_webOS22+.ipk   # default, webOS 22-25
+│   ├── youtube.leanback.v4_0.8.5_all.ipk            # older webOS
+│   └── youtube.leanback.v4_0.5.3_all.ipk            # legacy
 ├── reinstall-adfree-youtube.sh         # TV-side recovery script
 ├── src/com/amit/lgremote/
 │   ├── SplashActivity.java             # animated splash (new in v1.1)
@@ -293,7 +304,7 @@ ares-install -r youtube.leanback.v4 -d LGTV
 ## Credits
 
 - webOS TV protocol knowledge: LG webOS Developer site and community.
-- Ad‑free YouTube IPK: [webosbrew/youtube‑webos](https://github.com/webosbrew/youtube-webos).
+- Ad‑free YouTube 0.8.5: [NicholasBly/youtube‑webos](https://github.com/NicholasBly/youtube-webos) (fork of [webosbrew/youtube‑webos](https://github.com/webosbrew/youtube-webos)).
 - Built by Amit ([@amiitdev](https://github.com/amiitdev)).
 
 *Personal project. Use on your own TV/phone only.*
